@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <title>UFASBO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ฟอนต์ลาว -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
+  <!-- ไอคอน -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --gold: #FFD700;
+      --gold-2: #d4af37;
+      --ink: #0d0b16;       /* สีพื้นเข้ม */
+      --ink-2: #1a121c;     /* ใช้เพิ่มมิติ */
+    }
+
+    /* ===== พื้นฐานตัวอักษร ===== */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Noto Sans Lao", sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: var(--gold);
+      /* ✅ พื้นหลังแบบหลายเลเยอร์: กราเดียนต์ + แสงทองลอย */
+      background:
+        radial-gradient(1100px 650px at -10% -10%, rgba(255,215,0,0.18), transparent 60%),
+        radial-gradient(900px 500px at 110% 120%, rgba(255,0,0,0.15), transparent 60%),
+        linear-gradient(160deg, #0b0a0f 0%, #160a0f 35%, #230c0d 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
+    }
+    /* แสงก้อนทองลอยนุ่ม ๆ */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -10% -10% -10% -10%;
+      z-index: -1;
+      background:
+        radial-gradient(450px 240px at 15% 12%, rgba(255,215,0,0.17), transparent 60%),
+        radial-gradient(520px 280px at 85% 88%, rgba(212,175,55,0.14), transparent 60%);
+      filter: blur(28px);
+      animation: floatGlow 10s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes floatGlow {
+      from { transform: translateY(-8px); }
+      to   { transform: translateY(10px); }
+    }
+
+    /* คอนเทนต์ */
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .product-card {
+      background: rgba(13, 11, 22, 0.82); /* กลาสซี่บนพื้นหลัง */
+      border-radius: 16px;
+      padding: 30px;
+      margin: 30px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55), 0 0 0 1px rgba(212,175,55,0.20) inset;
+      text-align: center;
+      border: 1px solid rgba(212,175,55,0.35);
+      backdrop-filter: saturate(1.1) blur(6px);
+    }
+    .product-card img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+    .product-card h2 {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-top: 0;
+    }
+    .price {
+      font-size: 1.5rem;
+      color: #ffeb3b;
+      margin: 15px 0 25px 0;
+    }
+
+    /* ปุ่ม */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--gold-2);
+      color: #120b00;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+      margin: 12px 0;
+      border: 2px solid rgba(255,255,255,0.85);
+      animation: pulse 1.8s infinite;
+      box-shadow: 0 0 12px rgba(212,175,55,0.6), 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .btn i { font-size: 1.15rem; }
+    .btn:hover {
+      opacity: 0.95;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 20px rgba(255,215,0,0.95), 0 10px 24px rgba(0,0,0,0.55);
+    }
+    @keyframes pulse {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    /* ส่วนวิดีโอ */
+    .video-section { margin: 50px 0; text-align: center; }
+    .video-section iframe {
+      width: 100%;
+      max-width: 800px;
+      height: 450px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(212,175,55,0.35);
+      background: #000;
+    }
+
+    /* ส่วนรูปภาพด้านล่าง */
+    .image-section { text-align: center; margin: 40px 0; }
+    .image-section img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    footer {
+      background: rgba(13,11,22,0.9);
+      color: #bfbfbf;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(212,175,55,0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ===== Helper: สลับเป็นภาพพื้นหลังได้ง่าย ๆ ===== */
+    /*
+    ตัวอย่างเปิดใช้ภาพพื้นหลัง: แค่เอา block นี้ไปแทน background ใน body ด้านบน
+
+    body {
+      background:
+        linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url('https://img5.pic.in.th/file/secure-sv1/9db4dde02b74f45363df2d5573303d33.jpg') center/cover no-repeat fixed;
+    }
+    */
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="product-card">
+    <img src="https://img5.pic.in.th/file/secure-sv1/laoshug300-1.png" alt="UFASBO">
+
+    <!-- ✅ ปุ่ม Call-to-Action (4 ปุ่ม) -->
+    <a href="https://sit205.github.io/vipzone/" class="btn">
+      <i class="fa-solid fa-play"></i> ຊ່ອງທາງເຂົ້າຫລີ້ນ
+    </a>
+
+    <a href="https://wa.me/2099838340" class="btn">
+      <i class="fa-brands fa-whatsapp"></i> Whatsapp
+    </a>
+
+    <a href="https://www.facebook.com/profile.php?id=61577477727145" class="btn">
+      <i class="fab fa-facebook"></i> Facebook
+    </a>
+
+    <a href="https://lin.ee/d90AWSn" class="btn">
+      <i class="fab fa-line"></i> LINE
+    </a>
+  </div>
+
+  <!-- ✅ ส่วนวิดีโอ -->
+  <div class="video-section">
+    <iframe src="https://www.youtube.com/embed/7i9pqhjApDU?si=TKnR6QjhMFMTKxYJ"
+      title="UFASBO"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- ✅ ส่วนรูปภาพด้านล่าง -->
+  <div class="image-section">
+    <img src="https://img2.pic.in.th/pic/HUG-2.jpg" alt="UFASBO">
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 UFASBO | ຍິນດີໃຫ້ບໍລິການ</p>
+</footer>
+
+</body>
+</html>
